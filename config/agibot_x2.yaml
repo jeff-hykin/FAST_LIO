@@ -44,7 +44,10 @@
             effect_map_en:         false
             map_en:                true
             scan_publish_en:       true
-            dense_publish_en:      false
+            # When true, /cloud_registered publishes the full undistorted scan
+            # (~24k pts/frame on X2) rather than the EKF's voxel-downsampled
+            # body cloud (~2k pts/frame).
+            dense_publish_en:      true
             scan_bodyframe_pub_en: false
 
         pcd_save:
