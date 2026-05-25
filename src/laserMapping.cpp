@@ -352,7 +352,10 @@ void imu_cbk(const sensor_msgs::msg::Imu::UniquePtr msg_in)
     publish_count ++;
     // cout<<"IMU got at: "<<msg_in->header.stamp.toSec()<<endl;
     sensor_msgs::msg::Imu::SharedPtr msg(new sensor_msgs::msg::Imu(*msg_in));
-    
+
+    // X2 lidar-integrated IMU is mounted X-up: swap X and Z so FAST-LIO sees a Z-up IMU.
+    std::swap(msg->linear_acceleration.x, msg->linear_acceleration.z);
+    std::swap(msg->angular_velocity.x,   msg->angular_velocity.z);
 
     msg->header.stamp = get_ros_time(get_time_sec(msg_in->header.stamp) - time_diff_lidar_to_imu);
     if (abs(timediff_lidar_wrt_imu) > 0.1 && time_sync_en)
